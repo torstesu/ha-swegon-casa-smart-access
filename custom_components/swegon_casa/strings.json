@@ -2,41 +2,372 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect to Swegon Casa Smart Access Module",
-        "description": "Enter your Swegon Casa Smart Access Module credentials",
+        "title": "Connect to a Swegon CASA Smart Access module",
+        "description": "Use the module's local account (usually `service`) and the password from the sticker on the module. The module's TLS certificate is pinned when you connect.",
         "data": {
-          "username": "Email",
-          "password": "Password",
-          "host": "IP address or hostname"
+          "host": "IP address or hostname",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The module at {host} rejected the saved login, or presented a different TLS certificate than before. Signing in again trusts the certificate it presents now.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
         }
       }
     },
     "error": {
-      "invalid_auth": "Invalid credentials",
+      "invalid_auth": "Invalid username or password",
+      "cannot_connect": "Cannot connect to the module",
       "invalid_host": "Enter an IP address or hostname",
-      "cannot_connect": "Cannot connect to the unit"
+      "certificate_changed": "The module's certificate changed during setup",
+      "unknown": "Unexpected error"
     },
     "abort": {
-      "already_configured": "This unit is already configured"
+      "already_configured": "This module is already configured",
+      "reauth_successful": "Signed in again"
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Unit settings and calculated sensors",
-        "description": "Settings apply to this unit only. Enter 0 if unknown (sensor becomes unavailable). Fan RPM is estimated, not measured.",
+        "description": "Settings apply to this unit only. Enter 0 if unknown (the sensor becomes unavailable). Fan speed is estimated, not measured.",
         "data": {
           "host": "IP address or hostname",
-          "afterheater_watts": "Afterheater maximum power (W)",
-          "supply_max_rpm": "Supply fan estimated RPM at 100%",
-          "exhaust_max_rpm": "Exhaust fan estimated RPM at 100%"
+          "afterheater_watts": "Re-heater rated power (W)",
+          "supply_max_rpm": "Supply fan speed at 100 % (RPM)",
+          "exhaust_max_rpm": "Exhaust fan speed at 100 % (RPM)"
         }
       }
     },
     "error": {
       "invalid_host": "Enter an IP address or hostname",
-      "already_configured": "Another unit already uses this IP address",
-      "cannot_connect": "Could not connect with saved credentials"
+      "already_configured": "Another unit already uses this address",
+      "cannot_connect": "Could not connect with the saved login",
+      "invalid_auth": "Invalid username or password",
+      "certificate_changed": "The module's certificate changed during setup",
+      "unknown": "Unexpected error"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "supply_temp": {
+        "name": "Supply air temperature"
+      },
+      "room_temp": {
+        "name": "Extract air temperature"
+      },
+      "outdoor_temp": {
+        "name": "Outdoor temperature (external sensor)"
+      },
+      "fresh_air_temp": {
+        "name": "Fresh air temperature"
+      },
+      "rh": {
+        "name": "Humidity"
+      },
+      "ah": {
+        "name": "Absolute humidity"
+      },
+      "ah_setpoint": {
+        "name": "Absolute humidity setpoint"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "voc": {
+        "name": "VOC"
+      },
+      "supply_fan": {
+        "name": "Supply fan"
+      },
+      "exhaust_fan": {
+        "name": "Exhaust fan"
+      },
+      "reheater_output": {
+        "name": "Re-heater output"
+      },
+      "boost_time_left": {
+        "name": "Boost time left"
+      },
+      "ventilation_state": {
+        "name": "Ventilation state",
+        "state": {
+          "stopped": "Stopped",
+          "away": "Away",
+          "home": "Home",
+          "boost": "Boost",
+          "cooling": "Cooling"
+        }
+      },
+      "mode": {
+        "name": "Operating mode",
+        "state": {
+          "stopped": "Stopped",
+          "away": "Away",
+          "home": "Home",
+          "boost": "Boost",
+          "travelling": "Travelling",
+          "home_plus": "Home+"
+        }
+      },
+      "setpoint": {
+        "name": "Supply temperature setpoint"
+      },
+      "travel_temp_drop": {
+        "name": "Travelling temperature drop"
+      },
+      "rh_control": {
+        "name": "Humidity automation",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "normal": "Normal",
+          "high": "High",
+          "full": "Full",
+          "advanced": "Advanced"
+        }
+      },
+      "aq_control": {
+        "name": "Air quality automation",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "normal": "Normal",
+          "high": "High",
+          "full": "Full",
+          "advanced": "Advanced"
+        }
+      },
+      "service_hours": {
+        "name": "Hours to next service"
+      },
+      "unit_state": {
+        "name": "Unit state (raw)"
+      },
+      "boost_time": {
+        "name": "Boost time setting (raw)"
+      },
+      "summer_mode": {
+        "name": "Summer cooling mode (raw)"
+      },
+      "summer_boost_mode": {
+        "name": "Summer cooling boost (raw)"
+      },
+      "alarm_bits": {
+        "name": "Active alarms bitmask"
+      },
+      "service_interval": {
+        "name": "Service interval"
+      },
+      "fireplace_runtime": {
+        "name": "Fireplace run time"
+      },
+      "fireplace_overpressure": {
+        "name": "Fireplace overpressure"
+      },
+      "travel_speed_drop": {
+        "name": "Travelling speed drop"
+      },
+      "away_temp_drop": {
+        "name": "Away temperature drop"
+      },
+      "rh_boost_limit": {
+        "name": "Humidity boost limit"
+      },
+      "rh_full_boost_limit": {
+        "name": "Humidity full boost limit"
+      },
+      "summer_room_limit": {
+        "name": "Summer cooling room limit"
+      },
+      "a_plus_output": {
+        "name": "A+ control"
+      },
+      "rh_output": {
+        "name": "Humidity automation output"
+      },
+      "aq_output": {
+        "name": "Air quality automation output"
+      },
+      "temp_boost_output": {
+        "name": "Temperature boost output"
+      },
+      "smart_output": {
+        "name": "Smart control"
+      },
+      "exhaust_temp_estimated": {
+        "name": "Exhaust air temperature (estimated)"
+      },
+      "heat_recovery_efficiency": {
+        "name": "Heat recovery efficiency (estimated)"
+      },
+      "afterheater_watts": {
+        "name": "Re-heater power (estimated)"
+      },
+      "supply_rpm_estimated": {
+        "name": "Supply fan speed (estimated)"
+      },
+      "exhaust_rpm_estimated": {
+        "name": "Exhaust fan speed (estimated)"
+      },
+      "energy_total": {
+        "name": "Re-heater energy (estimated)"
+      },
+      "energy_30_days": {
+        "name": "Re-heater energy last 30 days"
+      }
+    },
+    "binary_sensor": {
+      "alarm_active": {
+        "name": "Alarm"
+      },
+      "alarm_unconfirmed": {
+        "name": "Unconfirmed info"
+      },
+      "alarm_filter": {
+        "name": "Filter change"
+      },
+      "alarm_service": {
+        "name": "Service due"
+      },
+      "alarm_supply_fan": {
+        "name": "Supply fan failure"
+      },
+      "alarm_exhaust_fan": {
+        "name": "Exhaust fan failure"
+      },
+      "alarm_afterheater": {
+        "name": "Re-heater failure"
+      },
+      "alarm_preheater": {
+        "name": "Pre-heater failure"
+      },
+      "alarm_freezing": {
+        "name": "Freezing danger"
+      },
+      "alarm_internal": {
+        "name": "Internal error"
+      },
+      "alarm_emergency_stop": {
+        "name": "Emergency stop"
+      },
+      "alarm_external": {
+        "name": "External alarm"
+      },
+      "alarm_sensor_t1": {
+        "name": "Sensor T1 failure"
+      },
+      "alarm_sensor_t2": {
+        "name": "Sensor T2 failure"
+      },
+      "alarm_sensor_t3": {
+        "name": "Sensor T3 failure"
+      },
+      "alarm_sensor_t4": {
+        "name": "Sensor T4 failure"
+      },
+      "alarm_sensor_t5": {
+        "name": "Sensor T5 failure"
+      },
+      "alarm_sensor_t6": {
+        "name": "Sensor T6 failure"
+      },
+      "alarm_sensor_t7": {
+        "name": "Sensor T7 failure"
+      },
+      "alarm_sensor_t8": {
+        "name": "Sensor T8 failure"
+      },
+      "alarm_sensor_t9": {
+        "name": "Sensor T9 failure"
+      },
+      "fireplace_active": {
+        "name": "Fireplace function"
+      },
+      "travel_active": {
+        "name": "Travelling"
+      },
+      "summer_cooling_active": {
+        "name": "Summer cooling"
+      },
+      "week_timer_active": {
+        "name": "Week timer"
+      },
+      "hood_active": {
+        "name": "Cooker hood compensation"
+      },
+      "vacuum_active": {
+        "name": "Central vacuum"
+      },
+      "travel_mode": {
+        "name": "Travelling mode setting"
+      },
+      "service_reminder": {
+        "name": "Service reminder"
+      }
+    },
+    "number": {
+      "setpoint": {
+        "name": "Supply temperature setpoint"
+      },
+      "away_supply": {
+        "name": "Away supply fan speed"
+      },
+      "home_supply": {
+        "name": "Home supply fan speed"
+      },
+      "boost_supply": {
+        "name": "Boost supply fan speed"
+      },
+      "away_exhaust": {
+        "name": "Away exhaust fan speed"
+      },
+      "home_exhaust": {
+        "name": "Home exhaust fan speed"
+      },
+      "boost_exhaust": {
+        "name": "Boost exhaust fan speed"
+      }
+    },
+    "select": {
+      "mode_select": {
+        "name": "Operating mode",
+        "state": {
+          "away": "Away",
+          "home": "Home",
+          "boost": "Boost"
+        }
+      }
+    },
+    "switch": {
+      "fireplace": {
+        "name": "Fireplace function"
+      }
+    },
+    "button": {
+      "confirm_alarms": {
+        "name": "Confirm alarms"
+      },
+      "shutdown": {
+        "name": "Stop unit"
+      },
+      "startup": {
+        "name": "Start unit"
+      },
+      "reset_energy": {
+        "name": "Reset energy estimate"
+      }
+    }
+  },
+  "issues": {
+    "missing_objects": {
+      "title": "{title}: some values are not available",
+      "description": "The Smart Access module did not expose these objects: {objects}. This usually follows a firmware update that renamed objects. The integration keeps working with the rest; please report the names so the catalogue can be updated."
     }
   }
 }

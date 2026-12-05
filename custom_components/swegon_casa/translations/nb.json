@@ -1,0 +1,373 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Koble til en Swegon CASA Smart Access-modul",
+        "description": "Bruk modulens lokale konto (vanligvis `service`) og passordet fra klistremerket på modulen. Modulens TLS-sertifikat låses når du kobler til.",
+        "data": {
+          "host": "IP-adresse eller vertsnavn",
+          "username": "Brukernavn",
+          "password": "Passord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Logg inn på nytt",
+        "description": "Modulen på {host} avviste den lagrede innloggingen, eller viste et annet TLS-sertifikat enn før. Når du logger inn på nytt, stoler integrasjonen på sertifikatet modulen viser nå.",
+        "data": {
+          "username": "Brukernavn",
+          "password": "Passord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Feil brukernavn eller passord",
+      "cannot_connect": "Får ikke kontakt med modulen",
+      "invalid_host": "Skriv inn en IP-adresse eller et vertsnavn",
+      "certificate_changed": "Modulens sertifikat endret seg under oppsettet",
+      "unknown": "Uventet feil"
+    },
+    "abort": {
+      "already_configured": "Denne modulen er allerede satt opp",
+      "reauth_successful": "Innlogget på nytt"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aggregatinnstillinger og beregnede sensorer",
+        "description": "Innstillingene gjelder bare dette aggregatet. Skriv 0 hvis ukjent (sensoren blir utilgjengelig). Vifteturtall er beregnet, ikke målt.",
+        "data": {
+          "host": "IP-adresse eller vertsnavn",
+          "afterheater_watts": "Ettervarmer merkeeffekt (W)",
+          "supply_max_rpm": "Tilluftsvifte turtall ved 100 % (o/min)",
+          "exhaust_max_rpm": "Avtrekksvifte turtall ved 100 % (o/min)"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Skriv inn en IP-adresse eller et vertsnavn",
+      "already_configured": "Et annet aggregat bruker allerede denne adressen",
+      "cannot_connect": "Fikk ikke kontakt med lagret innlogging",
+      "invalid_auth": "Feil brukernavn eller passord",
+      "certificate_changed": "Modulens sertifikat endret seg under oppsettet",
+      "unknown": "Uventet feil"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "supply_temp": {
+        "name": "Tillufttemperatur"
+      },
+      "room_temp": {
+        "name": "Avtrekkstemperatur"
+      },
+      "outdoor_temp": {
+        "name": "Utetemperatur (ekstern føler)"
+      },
+      "fresh_air_temp": {
+        "name": "Uteluft inn i aggregat"
+      },
+      "rh": {
+        "name": "Fuktighet"
+      },
+      "ah": {
+        "name": "Absolutt fuktighet"
+      },
+      "ah_setpoint": {
+        "name": "Settpunkt absolutt fuktighet"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "voc": {
+        "name": "VOC"
+      },
+      "supply_fan": {
+        "name": "Tilluftsvifte"
+      },
+      "exhaust_fan": {
+        "name": "Avtrekksvifte"
+      },
+      "reheater_output": {
+        "name": "Ettervarme pådrag"
+      },
+      "boost_time_left": {
+        "name": "Boost tid igjen"
+      },
+      "ventilation_state": {
+        "name": "Ventilasjonstilstand",
+        "state": {
+          "stopped": "Stoppet",
+          "away": "Borte",
+          "home": "Hjemme",
+          "boost": "Boost",
+          "cooling": "Kjøling"
+        }
+      },
+      "mode": {
+        "name": "Driftsmodus",
+        "state": {
+          "stopped": "Stoppet",
+          "away": "Borte",
+          "home": "Hjemme",
+          "boost": "Boost",
+          "travelling": "Reise",
+          "home_plus": "Hjemme+"
+        }
+      },
+      "setpoint": {
+        "name": "Settpunkt tilluft"
+      },
+      "travel_temp_drop": {
+        "name": "Reise temperaturfall"
+      },
+      "rh_control": {
+        "name": "Fuktautomatikk",
+        "state": {
+          "off": "Av",
+          "low": "Lav",
+          "normal": "Normal",
+          "high": "Høy",
+          "full": "Full",
+          "advanced": "Avansert"
+        }
+      },
+      "aq_control": {
+        "name": "Luftkvalitetsautomatikk",
+        "state": {
+          "off": "Av",
+          "low": "Lav",
+          "normal": "Normal",
+          "high": "Høy",
+          "full": "Full",
+          "advanced": "Avansert"
+        }
+      },
+      "service_hours": {
+        "name": "Timer til service"
+      },
+      "unit_state": {
+        "name": "Aggregattilstand (rå)"
+      },
+      "boost_time": {
+        "name": "Boosttid innstilling (rå)"
+      },
+      "summer_mode": {
+        "name": "Sommerkjøling modus (rå)"
+      },
+      "summer_boost_mode": {
+        "name": "Sommerkjøling boost (rå)"
+      },
+      "alarm_bits": {
+        "name": "Aktive alarmer bitmaske"
+      },
+      "service_interval": {
+        "name": "Serviceintervall"
+      },
+      "fireplace_runtime": {
+        "name": "Peis kjøretid"
+      },
+      "fireplace_overpressure": {
+        "name": "Peis overtrykk"
+      },
+      "travel_speed_drop": {
+        "name": "Reise hastighetsfall"
+      },
+      "away_temp_drop": {
+        "name": "Borte temperaturfall"
+      },
+      "rh_boost_limit": {
+        "name": "Fukt boostgrense"
+      },
+      "rh_full_boost_limit": {
+        "name": "Fukt full boostgrense"
+      },
+      "summer_room_limit": {
+        "name": "Sommerkjøling romgrense"
+      },
+      "a_plus_output": {
+        "name": "A+ styring"
+      },
+      "rh_output": {
+        "name": "Fuktautomatikk pådrag"
+      },
+      "aq_output": {
+        "name": "Luftkvalitet pådrag"
+      },
+      "temp_boost_output": {
+        "name": "Temperaturboost pådrag"
+      },
+      "smart_output": {
+        "name": "Smartstyring"
+      },
+      "exhaust_temp_estimated": {
+        "name": "Avkasttemperatur (beregnet)"
+      },
+      "heat_recovery_efficiency": {
+        "name": "Varmegjenvinning virkningsgrad (beregnet)"
+      },
+      "afterheater_watts": {
+        "name": "Ettervarme effekt (beregnet)"
+      },
+      "supply_rpm_estimated": {
+        "name": "Tilluftsvifte turtall (beregnet)"
+      },
+      "exhaust_rpm_estimated": {
+        "name": "Avtrekksvifte turtall (beregnet)"
+      },
+      "energy_total": {
+        "name": "Ettervarme energi (beregnet)"
+      },
+      "energy_30_days": {
+        "name": "Ettervarme energi siste 30 dager"
+      }
+    },
+    "binary_sensor": {
+      "alarm_active": {
+        "name": "Alarm"
+      },
+      "alarm_unconfirmed": {
+        "name": "Ukvittert melding"
+      },
+      "alarm_filter": {
+        "name": "Filterbytte"
+      },
+      "alarm_service": {
+        "name": "Service snart"
+      },
+      "alarm_supply_fan": {
+        "name": "Tilluftsvifte feil"
+      },
+      "alarm_exhaust_fan": {
+        "name": "Avtrekksvifte feil"
+      },
+      "alarm_afterheater": {
+        "name": "Ettervarmer feil"
+      },
+      "alarm_preheater": {
+        "name": "Forvarmer feil"
+      },
+      "alarm_freezing": {
+        "name": "Frostfare"
+      },
+      "alarm_internal": {
+        "name": "Intern feil"
+      },
+      "alarm_emergency_stop": {
+        "name": "Nødstopp"
+      },
+      "alarm_external": {
+        "name": "Ekstern alarm"
+      },
+      "alarm_sensor_t1": {
+        "name": "Føler T1 feil"
+      },
+      "alarm_sensor_t2": {
+        "name": "Føler T2 feil"
+      },
+      "alarm_sensor_t3": {
+        "name": "Føler T3 feil"
+      },
+      "alarm_sensor_t4": {
+        "name": "Føler T4 feil"
+      },
+      "alarm_sensor_t5": {
+        "name": "Føler T5 feil"
+      },
+      "alarm_sensor_t6": {
+        "name": "Føler T6 feil"
+      },
+      "alarm_sensor_t7": {
+        "name": "Føler T7 feil"
+      },
+      "alarm_sensor_t8": {
+        "name": "Føler T8 feil"
+      },
+      "alarm_sensor_t9": {
+        "name": "Føler T9 feil"
+      },
+      "fireplace_active": {
+        "name": "Peisfunksjon"
+      },
+      "travel_active": {
+        "name": "Reise"
+      },
+      "summer_cooling_active": {
+        "name": "Sommerkjøling"
+      },
+      "week_timer_active": {
+        "name": "Ukeprogram"
+      },
+      "hood_active": {
+        "name": "Kjøkkenhette kompensering"
+      },
+      "vacuum_active": {
+        "name": "Sentralstøvsuger"
+      },
+      "travel_mode": {
+        "name": "Reisemodus innstilling"
+      },
+      "service_reminder": {
+        "name": "Servicepåminnelse"
+      }
+    },
+    "number": {
+      "setpoint": {
+        "name": "Settpunkt tilluft"
+      },
+      "away_supply": {
+        "name": "Borte tilluftsvifte"
+      },
+      "home_supply": {
+        "name": "Hjemme tilluftsvifte"
+      },
+      "boost_supply": {
+        "name": "Boost tilluftsvifte"
+      },
+      "away_exhaust": {
+        "name": "Borte avtrekksvifte"
+      },
+      "home_exhaust": {
+        "name": "Hjemme avtrekksvifte"
+      },
+      "boost_exhaust": {
+        "name": "Boost avtrekksvifte"
+      }
+    },
+    "select": {
+      "mode_select": {
+        "name": "Driftsmodus valg",
+        "state": {
+          "away": "Borte",
+          "home": "Hjemme",
+          "boost": "Boost"
+        }
+      }
+    },
+    "switch": {
+      "fireplace": {
+        "name": "Peisfunksjon"
+      }
+    },
+    "button": {
+      "confirm_alarms": {
+        "name": "Kvitter alarmer"
+      },
+      "shutdown": {
+        "name": "Stopp aggregat"
+      },
+      "startup": {
+        "name": "Start aggregat"
+      },
+      "reset_energy": {
+        "name": "Nullstill energiestimat"
+      }
+    }
+  },
+  "issues": {
+    "missing_objects": {
+      "title": "{title}: noen verdier er ikke tilgjengelige",
+      "description": "Smart Access-modulen viste ikke disse objektene: {objects}. Det skjer typisk etter en firmwareoppdatering som har endret navn. Integrasjonen virker videre med resten."
+    }
+  }
+}

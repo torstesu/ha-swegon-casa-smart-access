@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.0.0
+
+* Objects are found by name at start-up instead of fixed numbers.
+* Fixed: the travelling select wrote to the fireplace-off command (object 154).
+* Fixed: "auto humidity" and "summer night cooling" read and wrote objects
+  200/201, which are not those functions. Replaced by read-only sensors for the
+  real objects until their values are verified.
+* Fixed: modes 5 (off) and 6 (fireplace) do not exist; only Away/Home/Boost are
+  written. Fireplace uses its on/off commands.
+* Fixed: setpoint written with int() truncation and a 15–30 °C range; now
+  16–23 °C in whole degrees.
+* Removed the climate entity, which never loaded (missing temperature unit).
+* New: alarms, fresh-air temperature, absolute humidity setpoint, unit
+  settings, hours to service, fan speed per mode, fireplace switch, confirm
+  alarms, stop and start buttons, estimated exhaust temperature and heat
+  recovery efficiency, device registry entry with serial number, diagnostics.
+* Security: TLS certificate pinning, session reuse instead of a login every
+  30 seconds, URL-encoded login, verified and read-back writes, reauth flow.
+* DataUpdateCoordinator instead of an endless task and event-bus broadcasts;
+  entities become unavailable when the module is offline.
+* iot_class corrected to local_polling.
+
+# Changelog
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),

@@ -1,0 +1,1890 @@
+{
+"1": {
+"name": "DeviceObject",
+"value": null
+},
+"2": {
+"name": "SwegonCasa",
+"value": null
+},
+"3": {
+"name": "ModbusMaster_3",
+"value": null
+},
+"4": {
+"name": "tcpclient",
+"value": null
+},
+"5": {
+"name": "SerialPort1",
+"value": null
+},
+"6": {
+"name": "SerialPort2",
+"value": null
+},
+"7": {
+"name": "ExtensionBusConfig",
+"value": null
+},
+"8": {
+"name": "ModbusTCPIPSlaveConfig",
+"value": null
+},
+"9": {
+"name": "SnmpConfig",
+"value": null
+},
+"10": {
+"name": "EthernetPort",
+"value": null
+},
+"11": {
+"name": "MainDeviceUpdateProgress",
+"value": 0
+},
+"12": {
+"name": "ControllerInfo",
+"value": null
+},
+"13": {
+"name": "SystemLog",
+"value": null
+},
+"14": {
+"name": "OuflexC",
+"value": null
+},
+"15": {
+"name": "ModbusRTUSlaveConfig",
+"value": null
+},
+"16": {
+"name": "_ADDR1_SwegonCasa_Freshairtemperature",
+"value": 6
+},
+"17": {
+"name": "_ADDR1_SwegonCasa_Supplyairtemperature",
+"value": 18
+},
+"18": {
+"name": "_ADDR1_SwegonCasa_Roomairtemperature",
+"value": 19.700001
+},
+"19": {
+"name": "_ADDR1_SwegonCasa_ExternalFreshairtemperature",
+"value": 5.6
+},
+"20": {
+"name": "_ADDR1_SwegonCasa_CO2unfiltered",
+"value": 0
+},
+"21": {
+"name": "_ADDR1_SwegonCasa_CO2filtered",
+"value": 0
+},
+"22": {
+"name": "_ADDR1_SwegonCasa_RH",
+"value": 44
+},
+"23": {
+"name": "_ADDR1_SwegonCasa_AHgm3",
+"value": 75
+},
+"24": {
+"name": "_ADDR1_SwegonCasa_AHSetPointgm3",
+"value": 85.099998
+},
+"25": {
+"name": "_ADDR1_SwegonCasa_VOC",
+"value": 0
+},
+"26": {
+"name": "_ADDR1_SwegonCasa_Unitstate",
+"value": 0
+},
+"27": {
+"name": "_ADDR1_SwegonCasa_Ventilationspeedstate",
+"value": 2
+},
+"28": {
+"name": "_ADDR1_SwegonCasa_SupplyFanControl",
+"value": 77
+},
+"29": {
+"name": "_ADDR1_SwegonCasa_ExhaustFanControl",
+"value": 79
+},
+"30": {
+"name": "_ADDR1_SwegonCasa_TravellingFunctionActive",
+"value": 0
+},
+"31": {
+"name": "_ADDR1_SwegonCasa_BoostFireplacetimeleft",
+"value": 0
+},
+"32": {
+"name": "_ADDR1_SwegonCasa_WeekTimerActive",
+"value": 0
+},
+"33": {
+"name": "_ADDR1_SwegonCasa_AControl",
+"value": 0
+},
+"34": {
+"name": "_ADDR1_SwegonCasa_AutoRHControlmeasure",
+"value": 0
+},
+"35": {
+"name": "_ADDR1_SwegonCasa_AutoAirQualityControlmeasure",
+"value": 0
+},
+"36": {
+"name": "_ADDR1_SwegonCasa_AutoTemperatureBoostControl",
+"value": 0
+},
+"37": {
+"name": "_ADDR1_SwegonCasa_SmartControl",
+"value": 0
+},
+"38": {
+"name": "_ADDR1_SwegonCasa_SupplyControlPoweroutput",
+"value": 0
+},
+"39": {
+"name": "_ADDR1_SwegonCasa_DDCFanSpeedControlActive",
+"value": 0
+},
+"40": {
+"name": "_ADDR1_SwegonCasa_FireplacefunctionActive",
+"value": 0
+},
+"41": {
+"name": "_ADDR1_SwegonCasa_CentralVacuumCleanerfunctionactive",
+"value": 0
+},
+"42": {
+"name": "_ADDR1_SwegonCasa_HoodCompensationActive",
+"value": 0
+},
+"43": {
+"name": "_ADDR1_SwegonCasa_HourstonextService",
+"value": 0
+},
+"44": {
+"name": "_ADDR1_SwegonCasa_ActiveAlarms",
+"value": 0
+},
+"45": {
+"name": "_ADDR1_SwegonCasa_SupplyFanFailure",
+"value": 0
+},
+"46": {
+"name": "_ADDR1_SwegonCasa_ExhaustFanFailure",
+"value": 0
+},
+"47": {
+"name": "_ADDR1_SwegonCasa_T1TemperatureSensorFailure",
+"value": 0
+},
+"48": {
+"name": "_ADDR1_SwegonCasa_T2TemperatureSensorFailure",
+"value": 0
+},
+"49": {
+"name": "_ADDR1_SwegonCasa_T3TemperatureSensorFailure",
+"value": 0
+},
+"50": {
+"name": "_ADDR1_SwegonCasa_T4TemperatureSensorFailure",
+"value": 0
+},
+"51": {
+"name": "_ADDR1_SwegonCasa_T5TemperatureSensorFailure",
+"value": 0
+},
+"52": {
+"name": "_ADDR1_SwegonCasa_T6TemperatureSensorFailure",
+"value": 0
+},
+"53": {
+"name": "_ADDR1_SwegonCasa_T7TemperatureSensorFailure",
+"value": 0
+},
+"54": {
+"name": "_ADDR1_SwegonCasa_T8TemperatureSensorFailure",
+"value": 0
+},
+"55": {
+"name": "_ADDR1_SwegonCasa_Afterheaterfailure",
+"value": 0
+},
+"56": {
+"name": "_ADDR1_SwegonCasa_Preheaterfailure",
+"value": 0
+},
+"57": {
+"name": "_ADDR1_SwegonCasa_Freezingdanger",
+"value": 0
+},
+"58": {
+"name": "_ADDR1_SwegonCasa_InternalError",
+"value": 0
+},
+"59": {
+"name": "_ADDR1_SwegonCasa_EmergencyStop",
+"value": 0
+},
+"60": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedInfo",
+"value": 0
+},
+"61": {
+"name": "_ADDR1_SwegonCasa_T1UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"62": {
+"name": "_ADDR1_SwegonCasa_T2UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"63": {
+"name": "_ADDR1_SwegonCasa_T3UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"64": {
+"name": "_ADDR1_SwegonCasa_T4UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"65": {
+"name": "_ADDR1_SwegonCasa_T5UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"66": {
+"name": "_ADDR1_SwegonCasa_T6UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"67": {
+"name": "_ADDR1_SwegonCasa_T7UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"68": {
+"name": "_ADDR1_SwegonCasa_T8UnconfirmedTemperatureSensorFailure",
+"value": 0
+},
+"69": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedAfterheaterfailure",
+"value": 0
+},
+"70": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedPreheaterfailure",
+"value": 0
+},
+"71": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedFreezingdanger",
+"value": 0
+},
+"72": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedInternalError",
+"value": 0
+},
+"73": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedSupplyFanFailure",
+"value": 0
+},
+"74": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedExhaustFanFailure",
+"value": 0
+},
+"75": {
+"name": "_ADDR1_SwegonCasa_ServiceInfo",
+"value": 0
+},
+"76": {
+"name": "_ADDR1_SwegonCasa_Filterguardinfo",
+"value": 0
+},
+"77": {
+"name": "o_4x5114",
+"value": 900
+},
+"78": {
+"name": "o_4x5115",
+"value": 600
+},
+"79": {
+"name": "o_4x5121",
+"value": 800
+},
+"80": {
+"name": "_ADDR1_SwegonCasa_SummerCoolingActive",
+"value": 0
+},
+"81": {
+"name": "_ADDR1_SwegonCasa_DeviceFirmwareversionmajor",
+"value": 0
+},
+"82": {
+"name": "_ADDR1_SwegonCasa_DeviceFirmwareversionminor",
+"value": 0
+},
+"83": {
+"name": "_ADDR1_SwegonCasa_VOC_Line_Pos",
+"value": 0
+},
+"84": {
+"name": "_ADDR1_SwegonCasa_ActiveAlarmsBitwise",
+"value": 0
+},
+"85": {
+"name": "_ADDR1_SwegonCasa_UnconfirmedInfoBitwise",
+"value": 0
+},
+"86": {
+"name": "_ADDR1_SwegonCasa_ExternalAlarm",
+"value": 0
+},
+"87": {
+"name": "_ADDR1_SwegonCasa_SerialNumber0",
+"value": 65
+},
+"88": {
+"name": "_ADDR1_SwegonCasa_SerialNumber1",
+"value": 65
+},
+"89": {
+"name": "_ADDR1_SwegonCasa_SerialNumber2",
+"value": 65
+},
+"90": {
+"name": "_ADDR1_SwegonCasa_SerialNumber3",
+"value": 65
+},
+"91": {
+"name": "_ADDR1_SwegonCasa_SerialNumber4",
+"value": 65
+},
+"92": {
+"name": "_ADDR1_SwegonCasa_SerialNumber5",
+"value": 65
+},
+"93": {
+"name": "_ADDR1_SwegonCasa_SerialNumber6",
+"value": 65
+},
+"94": {
+"name": "_ADDR1_SwegonCasa_SerialNumber7",
+"value": 65
+},
+"95": {
+"name": "_ADDR1_SwegonCasa_SerialNumber8",
+"value": 65
+},
+"96": {
+"name": "_ADDR1_SwegonCasa_SerialNumber9",
+"value": 65
+},
+"97": {
+"name": "_ADDR1_SwegonCasa_SerialNumber10",
+"value": 65
+},
+"98": {
+"name": "_ADDR1_SwegonCasa_SerialNumber11",
+"value": 65
+},
+"99": {
+"name": "_ADDR1_SwegonCasa_SerialNumber12",
+"value": 65
+},
+"100": {
+"name": "_ADDR1_SwegonCasa_SerialNumber13",
+"value": 65
+},
+"101": {
+"name": "_ADDR1_SwegonCasa_SerialNumber14",
+"value": 65
+},
+"102": {
+"name": "_ADDR1_SwegonCasa_SerialNumber15",
+"value": 65
+},
+"103": {
+"name": "_ADDR1_SwegonCasa_SerialNumber16",
+"value": 65
+},
+"104": {
+"name": "_ADDR1_SwegonCasa_SerialNumber17",
+"value": 65
+},
+"105": {
+"name": "_ADDR1_SwegonCasa_SerialNumber18",
+"value": 65
+},
+"106": {
+"name": "_ADDR1_SwegonCasa_SerialNumber19",
+"value": 65
+},
+"107": {
+"name": "_ADDR1_SwegonCasa_SerialNumber20",
+"value": 65
+},
+"108": {
+"name": "_ADDR1_SwegonCasa_SerialNumber21",
+"value": 0
+},
+"109": {
+"name": "_ADDR1_SwegonCasa_SerialNumber22",
+"value": 0
+},
+"110": {
+"name": "_ADDR1_SwegonCasa_T9TemperatureSensorFailure",
+"value": 0
+},
+"111": {
+"name": "_ADDR1_SwegonCasa_FanSpeedmode",
+"value": 2
+},
+"112": {
+"name": "_ADDR1_SwegonCasa_Travellingmode",
+"value": 0
+},
+"113": {
+"name": "_ADDR1_SwegonCasa_CookerHoodfunction",
+"value": 0
+},
+"114": {
+"name": "_ADDR1_SwegonCasa_CentralVacuumCleanerfunction",
+"value": 0
+},
+"115": {
+"name": "_ADDR1_SwegonCasa_AutoHomeAwayBoostcontrol",
+"value": 0
+},
+"116": {
+"name": "_ADDR1_SwegonCasa_Boosttime",
+"value": 2
+},
+"117": {
+"name": "_ADDR1_SwegonCasa_Temperatureboostcontrol",
+"value": 0
+},
+"118": {
+"name": "_ADDR1_SwegonCasa_Fireplacefunctionruntime",
+"value": 60
+},
+"119": {
+"name": "_ADDR1_SwegonCasa_FireplacefunctionOverpressurevalue",
+"value": 15
+},
+"120": {
+"name": "_ADDR1_SwegonCasa_Travellingmodespeeddrop",
+"value": 0
+},
+"121": {
+"name": "_ADDR1_SwegonCasa_Travellingmodetemperaturedrop",
+"value": 1
+},
+"122": {
+"name": "_ADDR1_SwegonCasa_AutoHomeAwayBoostHomeLimit",
+"value": 900
+},
+"123": {
+"name": "_ADDR1_SwegonCasa_AutoHomeAwayBoostAwayLimit",
+"value": 600
+},
+"124": {
+"name": "_ADDR1_SwegonCasa_AutoRHcontrolBoostLimit",
+"value": 5
+},
+"125": {
+"name": "_ADDR1_SwegonCasa_AutoRHcontrolFullBoostLimit",
+"value": 30
+},
+"126": {
+"name": "_ADDR1_SwegonCasa_AutoAirQualitycontrolBoostLimit",
+"value": 800
+},
+"127": {
+"name": "_ADDR1_SwegonCasa_AutoAirQualitycontrolFullBoostLimit",
+"value": 1500
+},
+"128": {
+"name": "_ADDR1_SwegonCasa_Temperatureboostcontrolheatinggain",
+"value": 5
+},
+"129": {
+"name": "_ADDR1_SwegonCasa_Temperatureboostcontrolcoolinggain",
+"value": 5
+},
+"130": {
+"name": "_ADDR1_SwegonCasa_SummerCoolingRoomtemplimit",
+"value": 0
+},
+"131": {
+"name": "_ADDR1_SwegonCasa_TemperatureControllertype",
+"value": 0
+},
+"132": {
+"name": "_ADDR1_SwegonCasa_ServiceReminder",
+"value": 0
+},
+"133": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilityFireplace",
+"value": 1
+},
+"134": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilityTravelling",
+"value": 1
+},
+"135": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilityHood",
+"value": 1
+},
+"136": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilityCentalVacuum",
+"value": 0
+},
+"137": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilitySmartboost",
+"value": 1
+},
+"138": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilitySummerCoolingboost",
+"value": 0
+},
+"139": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilityHeatingboost",
+"value": 1
+},
+"140": {
+"name": "_ADDR1_SwegonCasa_SmartfunctionvisibilityShutdown",
+"value": 1
+},
+"141": {
+"name": "_ADDR1_SwegonCasa_AwaymodeSupplyfanspeed",
+"value": 48
+},
+"142": {
+"name": "_ADDR1_SwegonCasa_HomemodeSupplyfanspeed",
+"value": 77
+},
+"143": {
+"name": "_ADDR1_SwegonCasa_BoostmodeSupplyfanspeed",
+"value": 99
+},
+"144": {
+"name": "_ADDR1_SwegonCasa_SmartmodemaxSupplyfanspeed",
+"value": 0
+},
+"145": {
+"name": "_ADDR1_SwegonCasa_Reheaterfailurealarmconfirm",
+"value": 0
+},
+"146": {
+"name": "_ADDR1_SwegonCasa_Preheaterfailurealarmconfirm",
+"value": 0
+},
+"147": {
+"name": "_ADDR1_SwegonCasa_WaterradiatorFreezingdangeralarmconfirm",
+"value": 0
+},
+"148": {
+"name": "_ADDR1_SwegonCasa_FilterGuardinfoconfirm",
+"value": 0
+},
+"149": {
+"name": "_ADDR1_SwegonCasa_ServiceTimerinfoconfirm",
+"value": 0
+},
+"150": {
+"name": "_ADDR1_SwegonCasa_InternalErrorconfirm",
+"value": 0
+},
+"151": {
+"name": "_ADDR1_SwegonCasa_Fanfailurealarmconfirm",
+"value": 0
+},
+"152": {
+"name": "_ADDR1_SwegonCasa_Sensorfailureconfirm",
+"value": 0
+},
+"153": {
+"name": "_ADDR1_SwegonCasa_FireplacefunctionONCommand",
+"value": 0
+},
+"154": {
+"name": "_ADDR1_SwegonCasa_FireplacefunctionOFFCommand",
+"value": 0
+},
+"155": {
+"name": "_ADDR1_SwegonCasa_Shutdowncommand",
+"value": 0
+},
+"156": {
+"name": "_ADDR1_SwegonCasa_Startupcommand",
+"value": 0
+},
+"157": {
+"name": "_ADDR1_SwegonCasa_TemperatureSetpoint",
+"value": 13
+},
+"158": {
+"name": "_ADDR1_SwegonCasa_SummerCoolingventilationboostRoomtemperaturelimit",
+"value": 23
+},
+"159": {
+"name": "_ADDR1_SwegonCasa_AutoRhCcontrolControl",
+"value": 3
+},
+"160": {
+"name": "_ADDR1_SwegonCasa_AutoAQControlControl",
+"value": 2
+},
+"161": {
+"name": "_ADDR1_SwegonCasa_SummerCoolingVentilationBoostMode",
+"value": 0
+},
+"162": {
+"name": "_ADDR1_SwegonCasa_SummerCoolingFunctionMode",
+"value": 2
+},
+"163": {
+"name": "_ADDR1_SwegonCasa_SupplyRoomTemperatureSetpoint",
+"value": 19
+},
+"164": {
+"name": "_ADDR1_SwegonCasa_HeatingMode",
+"value": 0
+},
+"165": {
+"name": "_ADDR1_SwegonCasa_AwayModeTemperatureDrop",
+"value": 0
+},
+"166": {
+"name": "SerialObjIdSet",
+"value": 500
+},
+"167": {
+"name": "SerialPropIdSet",
+"value": 948
+},
+"168": {
+"name": "_ADDR1_SwegonCasa_ServiceReminderinterval",
+"value": 0
+},
+"169": {
+"name": "SerialNumberCombine.Setvalue",
+"value": 65
+},
+"170": {
+"name": null,
+"value": 1
+},
+"171": {
+"name": null,
+"value": 1
+},
+"172": {
+"name": null,
+"value": 1
+},
+"173": {
+"name": null,
+"value": 5
+},
+"174": {
+"name": null,
+"value": 5
+},
+"175": {
+"name": null,
+"value": 0
+},
+"176": {
+"name": null,
+"value": 0
+},
+"177": {
+"name": null,
+"value": 1
+},
+"178": {
+"name": null,
+"value": 0
+},
+"179": {
+"name": null,
+"value": 1
+},
+"180": {
+"name": null,
+"value": 1
+},
+"181": {
+"name": null,
+"value": 1
+},
+"182": {
+"name": null,
+"value": 1
+},
+"183": {
+"name": null,
+"value": 5
+},
+"184": {
+"name": null,
+"value": 5
+},
+"185": {
+"name": null,
+"value": 0
+},
+"186": {
+"name": null,
+"value": 0
+},
+"187": {
+"name": null,
+"value": 1
+},
+"188": {
+"name": null,
+"value": 0
+},
+"189": {
+"name": null,
+"value": 1
+},
+"190": {
+"name": null,
+"value": 1
+},
+"191": {
+"name": null,
+"value": 1
+},
+"192": {
+"name": null,
+"value": 1
+},
+"193": {
+"name": null,
+"value": 5
+},
+"194": {
+"name": null,
+"value": 5
+},
+"195": {
+"name": null,
+"value": 0
+},
+"196": {
+"name": null,
+"value": 0
+},
+"197": {
+"name": null,
+"value": 1
+},
+"198": {
+"name": null,
+"value": 0
+},
+"199": {
+"name": null,
+"value": 1
+},
+"200": {
+"name": null,
+"value": 1
+},
+"201": {
+"name": null,
+"value": 1
+},
+"202": {
+"name": null,
+"value": 1
+},
+"203": {
+"name": null,
+"value": 5
+},
+"204": {
+"name": null,
+"value": 5
+},
+"205": {
+"name": null,
+"value": 0
+},
+"206": {
+"name": null,
+"value": 0
+},
+"207": {
+"name": null,
+"value": 1
+},
+"208": {
+"name": null,
+"value": 0
+},
+"209": {
+"name": null,
+"value": 1
+},
+"210": {
+"name": null,
+"value": 1
+},
+"211": {
+"name": null,
+"value": 1
+},
+"212": {
+"name": null,
+"value": 1
+},
+"213": {
+"name": null,
+"value": 5
+},
+"214": {
+"name": null,
+"value": 5
+},
+"215": {
+"name": null,
+"value": 0
+},
+"216": {
+"name": null,
+"value": 0
+},
+"217": {
+"name": null,
+"value": 1
+},
+"218": {
+"name": null,
+"value": 0
+},
+"219": {
+"name": null,
+"value": 1
+},
+"220": {
+"name": null,
+"value": 0
+},
+"221": {
+"name": null,
+"value": 0
+},
+"222": {
+"name": null,
+"value": 0
+},
+"223": {
+"name": null,
+"value": 0
+},
+"224": {
+"name": null,
+"value": 0
+},
+"225": {
+"name": null,
+"value": 0
+},
+"226": {
+"name": null,
+"value": 0
+},
+"227": {
+"name": null,
+"value": 0
+},
+"228": {
+"name": null,
+"value": 0
+},
+"229": {
+"name": null,
+"value": 0
+},
+"230": {
+"name": null,
+"value": 1
+},
+"231": {
+"name": null,
+"value": 1
+},
+"232": {
+"name": null,
+"value": 1
+},
+"233": {
+"name": null,
+"value": 5
+},
+"234": {
+"name": null,
+"value": 5
+},
+"235": {
+"name": null,
+"value": 0
+},
+"236": {
+"name": null,
+"value": 0
+},
+"237": {
+"name": null,
+"value": 1
+},
+"238": {
+"name": null,
+"value": 0
+},
+"239": {
+"name": null,
+"value": 1
+},
+"240": {
+"name": null,
+"value": 0
+},
+"241": {
+"name": null,
+"value": 0
+},
+"242": {
+"name": null,
+"value": 0
+},
+"243": {
+"name": null,
+"value": 0
+},
+"244": {
+"name": null,
+"value": 0
+},
+"245": {
+"name": null,
+"value": 0
+},
+"246": {
+"name": null,
+"value": 0
+},
+"247": {
+"name": null,
+"value": 0
+},
+"248": {
+"name": null,
+"value": 0
+},
+"249": {
+"name": null,
+"value": 0
+},
+"250": {
+"name": null,
+"value": 1
+},
+"251": {
+"name": null,
+"value": 1
+},
+"252": {
+"name": null,
+"value": 1
+},
+"253": {
+"name": null,
+"value": 5
+},
+"254": {
+"name": null,
+"value": 5
+},
+"255": {
+"name": null,
+"value": 0
+},
+"256": {
+"name": null,
+"value": 0
+},
+"257": {
+"name": null,
+"value": 1
+},
+"258": {
+"name": null,
+"value": 0
+},
+"259": {
+"name": null,
+"value": 1
+},
+"260": {
+"name": null,
+"value": 1
+},
+"261": {
+"name": null,
+"value": 1
+},
+"262": {
+"name": null,
+"value": 1
+},
+"263": {
+"name": null,
+"value": 5
+},
+"264": {
+"name": null,
+"value": 5
+},
+"265": {
+"name": null,
+"value": 0
+},
+"266": {
+"name": null,
+"value": 0
+},
+"267": {
+"name": null,
+"value": 1
+},
+"268": {
+"name": null,
+"value": 0
+},
+"269": {
+"name": null,
+"value": 1
+},
+"270": {
+"name": null,
+"value": 1
+},
+"271": {
+"name": null,
+"value": 1
+},
+"272": {
+"name": null,
+"value": 1
+},
+"273": {
+"name": null,
+"value": 5
+},
+"274": {
+"name": null,
+"value": 5
+},
+"275": {
+"name": null,
+"value": 0
+},
+"276": {
+"name": null,
+"value": 0
+},
+"277": {
+"name": null,
+"value": 1
+},
+"278": {
+"name": null,
+"value": 0
+},
+"279": {
+"name": null,
+"value": 1
+},
+"280": {
+"name": null,
+"value": 1
+},
+"281": {
+"name": null,
+"value": 1
+},
+"282": {
+"name": null,
+"value": 1
+},
+"283": {
+"name": null,
+"value": 5
+},
+"284": {
+"name": null,
+"value": 5
+},
+"285": {
+"name": null,
+"value": 0
+},
+"286": {
+"name": null,
+"value": 0
+},
+"287": {
+"name": null,
+"value": 1
+},
+"288": {
+"name": null,
+"value": 0
+},
+"289": {
+"name": null,
+"value": 1
+},
+"290": {
+"name": null,
+"value": 1
+},
+"291": {
+"name": null,
+"value": 1
+},
+"292": {
+"name": null,
+"value": 1
+},
+"293": {
+"name": null,
+"value": 5
+},
+"294": {
+"name": null,
+"value": 5
+},
+"295": {
+"name": null,
+"value": 0
+},
+"296": {
+"name": null,
+"value": 0
+},
+"297": {
+"name": null,
+"value": 1
+},
+"298": {
+"name": null,
+"value": 0
+},
+"299": {
+"name": null,
+"value": 1
+},
+"300": {
+"name": null,
+"value": 1
+},
+"301": {
+"name": null,
+"value": 1
+},
+"302": {
+"name": null,
+"value": 1
+},
+"303": {
+"name": null,
+"value": 5
+},
+"304": {
+"name": null,
+"value": 5
+},
+"305": {
+"name": null,
+"value": 0
+},
+"306": {
+"name": null,
+"value": 0
+},
+"307": {
+"name": null,
+"value": 1
+},
+"308": {
+"name": null,
+"value": 0
+},
+"309": {
+"name": null,
+"value": 1
+},
+"310": {
+"name": null,
+"value": 1
+},
+"311": {
+"name": null,
+"value": 1
+},
+"312": {
+"name": null,
+"value": 1
+},
+"313": {
+"name": null,
+"value": 5
+},
+"314": {
+"name": null,
+"value": 5
+},
+"315": {
+"name": null,
+"value": 0
+},
+"316": {
+"name": null,
+"value": 0
+},
+"317": {
+"name": null,
+"value": 1
+},
+"318": {
+"name": null,
+"value": 0
+},
+"319": {
+"name": null,
+"value": 1
+},
+"320": {
+"name": null,
+"value": 1
+},
+"321": {
+"name": null,
+"value": 1
+},
+"322": {
+"name": null,
+"value": 1
+},
+"323": {
+"name": null,
+"value": 5
+},
+"324": {
+"name": null,
+"value": 5
+},
+"325": {
+"name": null,
+"value": 0
+},
+"326": {
+"name": null,
+"value": 0
+},
+"327": {
+"name": null,
+"value": 1
+},
+"328": {
+"name": null,
+"value": 0
+},
+"329": {
+"name": null,
+"value": 1
+},
+"330": {
+"name": null,
+"value": 1
+},
+"331": {
+"name": null,
+"value": 1
+},
+"332": {
+"name": null,
+"value": 1
+},
+"333": {
+"name": null,
+"value": 5
+},
+"334": {
+"name": null,
+"value": 5
+},
+"335": {
+"name": null,
+"value": 0
+},
+"336": {
+"name": null,
+"value": 0
+},
+"337": {
+"name": null,
+"value": 1
+},
+"338": {
+"name": null,
+"value": 0
+},
+"339": {
+"name": null,
+"value": 1
+},
+"340": {
+"name": null,
+"value": 1
+},
+"341": {
+"name": null,
+"value": 1
+},
+"342": {
+"name": null,
+"value": 1
+},
+"343": {
+"name": null,
+"value": 5
+},
+"344": {
+"name": null,
+"value": 5
+},
+"345": {
+"name": null,
+"value": 0
+},
+"346": {
+"name": null,
+"value": 0
+},
+"347": {
+"name": null,
+"value": 1
+},
+"348": {
+"name": null,
+"value": 0
+},
+"349": {
+"name": null,
+"value": 1
+},
+"350": {
+"name": null,
+"value": 1
+},
+"351": {
+"name": null,
+"value": 1
+},
+"352": {
+"name": null,
+"value": 1
+},
+"353": {
+"name": null,
+"value": 5
+},
+"354": {
+"name": null,
+"value": 5
+},
+"355": {
+"name": null,
+"value": 0
+},
+"356": {
+"name": null,
+"value": 0
+},
+"357": {
+"name": null,
+"value": 1
+},
+"358": {
+"name": null,
+"value": 0
+},
+"359": {
+"name": null,
+"value": 1
+},
+"360": {
+"name": null,
+"value": 5
+},
+"361": {
+"name": null,
+"value": 1
+},
+"362": {
+"name": null,
+"value": 0
+},
+"363": {
+"name": null,
+"value": 1
+},
+"364": {
+"name": null,
+"value": 1
+},
+"365": {
+"name": null,
+"value": 0
+},
+"366": {
+"name": null,
+"value": 0
+},
+"367": {
+"name": "_ADDR1_SwegonCasa__Error",
+"value": null
+},
+"368": {
+"name": "Alarms.ExtHeaterFailure_A",
+"value": null
+},
+"369": {
+"name": "Alarms.SupplyTempLow_A",
+"value": null
+},
+"370": {
+"name": "Alarms.SupplyTempHigh_A",
+"value": null
+},
+"371": {
+"name": "Alarms.InternalTempHigh_A",
+"value": null
+},
+"372": {
+"name": "Alarms.RotorFailure_A",
+"value": null
+},
+"373": {
+"name": "Alarms.FanFailure_A",
+"value": null
+},
+"374": {
+"name": null,
+"value": 0
+},
+"375": {
+"name": null,
+"value": 0
+},
+"376": {
+"name": "Alarms.TempSensorFailure_A",
+"value": null
+},
+"377": {
+"name": "Alarms.AfterHeaterFailure_A",
+"value": null
+},
+"378": {
+"name": "Alarms.PreHeaterFailure_A",
+"value": null
+},
+"379": {
+"name": "Alarms.FreezingDanger_A",
+"value": null
+},
+"380": {
+"name": "Alarms.InternalError_A",
+"value": null
+},
+"381": {
+"name": "Alarms.SupplyFanFailure_A",
+"value": null
+},
+"382": {
+"name": "Alarms.ExhaustFanFailure_A",
+"value": null
+},
+"383": {
+"name": "Alarms.EmergencyStop_A",
+"value": null
+},
+"384": {
+"name": "Alarms.ExternalAlarm_A",
+"value": null
+},
+"385": {
+"name": "Alarms.ServiceInfo_A",
+"value": null
+},
+"386": {
+"name": "Alarms.FilterGuardInfo_A",
+"value": null
+},
+"387": {
+"name": null,
+"value": 0
+},
+"388": {
+"name": null,
+"value": 0
+},
+"389": {
+"name": null,
+"value": 0
+},
+"390": {
+"name": null,
+"value": 0
+},
+"391": {
+"name": null,
+"value": 0
+},
+"392": {
+"name": null,
+"value": 0
+},
+"393": {
+"name": null,
+"value": 0
+},
+"394": {
+"name": null,
+"value": 0
+},
+"395": {
+"name": null,
+"value": 0
+},
+"396": {
+"name": null,
+"value": 0
+},
+"397": {
+"name": null,
+"value": 0
+},
+"398": {
+"name": "_ADDR1_SwegonCasa_CommissioningMode",
+"value": 0
+},
+"399": {
+"name": "_ADDR1_SwegonCasa_AwayModeExhaustFanSpeed",
+"value": 50
+},
+"400": {
+"name": "_ADDR1_SwegonCasa_HomeModeExhaustFanSpeed",
+"value": 79
+},
+"401": {
+"name": "_ADDR1_SwegonCasa_BoostModeExhaustFanSpeed",
+"value": 99
+},
+"402": {
+"name": "_ADDR1_SwegonCasa_CookerHoodHomeStateCompensation",
+"value": 10
+},
+"403": {
+"name": "_ADDR1_SwegonCasa_CookerHoodBoostStateCompensationCorrection",
+"value": 0
+},
+"404": {
+"name": "_ADDR1_SwegonCasa_COokerHoodBoost",
+"value": 70
+},
+"405": {
+"name": "_ADDR1_SwegonCasa_CookerHoodAllowExhaustFanSlowDown",
+"value": 0
+},
+"406": {
+"name": "_ADDR1_SwegonCasa_AwayModeSupplyPressure_Airflow",
+"value": 0
+},
+"407": {
+"name": "_ADDR1_SwegonCasa_AwayModeExhaustPressure_Airflow",
+"value": 0
+},
+"408": {
+"name": "_ADDR1_SwegonCasa_HomeModeSupplyPressure_Airflow",
+"value": 0
+},
+"409": {
+"name": "_ADDR1_SwegonCasa_HomeModeExhaustPressure_Airflow",
+"value": 0
+},
+"410": {
+"name": "_ADDR1_SwegonCasa_BoostModeSupplyPressure_Airflow",
+"value": 0
+},
+"411": {
+"name": "_ADDR1_SwegonCasa_BoostModeExhaustPressure_Airflow",
+"value": 0
+},
+"412": {
+"name": "_ADDR1_SwegonCasa_Timer1DaysEnabled",
+"value": 0
+},
+"413": {
+"name": "_ADDR1_SwegonCasa_Timer1StartTimeInMinutes",
+"value": 0
+},
+"414": {
+"name": "_ADDR1_SwegonCasa_Timer1EndTimeInMinutes",
+"value": 0
+},
+"415": {
+"name": "_ADDR1_SwegonCasa_Timer1Temperature",
+"value": 0
+},
+"416": {
+"name": "_ADDR1_SwegonCasa_Timer1FanSpeedSetting",
+"value": 0
+},
+"417": {
+"name": "_ADDR1_SwegonCasa_Timer2DaysEnabled",
+"value": 0
+},
+"418": {
+"name": "_ADDR1_SwegonCasa_Timer2StartTimeInMinutes",
+"value": 0
+},
+"419": {
+"name": "_ADDR1_SwegonCasa_Timer2EndTimeInMinutes",
+"value": 0
+},
+"420": {
+"name": "_ADDR1_SwegonCasa_Timer2Temperature",
+"value": 0
+},
+"421": {
+"name": "_ADDR1_SwegonCasa_Timer2FanSpeedSetting",
+"value": 0
+},
+"422": {
+"name": "_ADDR1_SwegonCasa_Timer3DaysEnabled",
+"value": 0
+},
+"423": {
+"name": "_ADDR1_SwegonCasa_Timer3StartTimeInMinutes",
+"value": 0
+},
+"424": {
+"name": "_ADDR1_SwegonCasa_Timer3EndTimeInMinutes",
+"value": 0
+},
+"425": {
+"name": "_ADDR1_SwegonCasa_Timer3Temperature",
+"value": 0
+},
+"426": {
+"name": "_ADDR1_SwegonCasa_Timer3FanSpeedSetting",
+"value": 0
+},
+"427": {
+"name": "_ADDR1_SwegonCasa_Timer4DaysEnabled",
+"value": 0
+},
+"428": {
+"name": "_ADDR1_SwegonCasa_Timer4StartTimeInMinutes",
+"value": 0
+},
+"429": {
+"name": "_ADDR1_SwegonCasa_Timer4EndTimeInMinutes",
+"value": 0
+},
+"430": {
+"name": "_ADDR1_SwegonCasa_Timer4Temperature",
+"value": 0
+},
+"431": {
+"name": "_ADDR1_SwegonCasa_Timer4FanSpeedSetting",
+"value": 0
+},
+"432": {
+"name": "_ADDR1_SwegonCasa_WeektimerMasterEnable",
+"value": 0
+},
+"433": {
+"name": "_ADDR1_SwegonCasa_AHUClockYYYY",
+"value": 0
+},
+"434": {
+"name": "_ADDR1_SwegonCasa_AHUClockMM",
+"value": 0
+},
+"435": {
+"name": "_ADDR1_SwegonCasa_AHUClockDD",
+"value": 0
+},
+"436": {
+"name": "_ADDR1_SwegonCasa_AHUClockHH",
+"value": 0
+},
+"437": {
+"name": "_ADDR1_SwegonCasa_AHUCliockMin",
+"value": 0
+},
+"438": {
+"name": "_ADDR1_SwegonCasa_AHUClockSS",
+"value": 0
+},
+"439": {
+"name": "_ADDR1_SwegonCasa_Mirror_Supply_Exhaust",
+"value": 2
+},
+"440": {
+"name": "",
+"value": null
+},
+"441": {
+"name": "",
+"value": null
+},
+"442": {
+"name": "AlarmsBitMasks",
+"value": null
+},
+"443": {
+"name": "",
+"value": null
+},
+"444": {
+"name": "",
+"value": null
+},
+"445": {
+"name": "",
+"value": null
+},
+"446": {
+"name": "TrendApplication",
+"value": null
+},
+"447": {
+"name": "",
+"value": null
+},
+"448": {
+"name": "",
+"value": null
+},
+"449": {
+"name": "",
+"value": null
+},
+"450": {
+"name": "",
+"value": null
+},
+"451": {
+"name": "SerialNumberCombine",
+"value": null
+},
+"452": {
+"name": "",
+"value": null
+},
+"453": {
+"name": "",
+"value": null
+},
+"454": {
+"name": "",
+"value": null
+},
+"455": {
+"name": "",
+"value": null
+},
+"456": {
+"name": "",
+"value": null
+},
+"457": {
+"name": "",
+"value": null
+},
+"458": {
+"name": "",
+"value": null
+},
+"459": {
+"name": "",
+"value": null
+},
+"460": {
+"name": "",
+"value": null
+},
+"461": {
+"name": "",
+"value": null
+},
+"462": {
+"name": "",
+"value": null
+},
+"463": {
+"name": "",
+"value": null
+},
+"464": {
+"name": "",
+"value": null
+},
+"465": {
+"name": "",
+"value": null
+},
+"466": {
+"name": "",
+"value": null
+},
+"467": {
+"name": "",
+"value": null
+},
+"468": {
+"name": "",
+"value": null
+},
+"469": {
+"name": "Alarms",
+"value": null
+},
+"470": {
+"name": "",
+"value": null
+},
+"471": {
+"name": "AlarmTexts",
+"value": null
+},
+"500": {
+"name": "HttpAlarmConfig",
+"value": null
+}
+}

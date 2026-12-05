@@ -15,7 +15,9 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
-from .const import DOMAIN, ID_AFTERHEATER_PERCENT
+from .const import DOMAIN
+
+REHEATER_KEY = "reheater_output"
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -77,7 +79,7 @@ class SwegonCasaEnergyTracker:
         """Integrate the last known heater output over a valid sample interval."""
         timestamp = time.time() if now is None else now
         try:
-            percent = float(data[ID_AFTERHEATER_PERCENT])
+            percent = float(data[REHEATER_KEY])
             if not math.isfinite(percent) or not 0 <= percent <= 100:
                 raise ValueError("Invalid heater percentage")
         except (KeyError, TypeError, ValueError):

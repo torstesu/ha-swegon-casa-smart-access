@@ -7,7 +7,9 @@ from typing import Any
 
 import pytest
 
-from custom_components.swegon_casa import energy
+from conftest import load
+
+energy = load("energy")
 
 
 class FakeBus:
@@ -52,7 +54,7 @@ async def test_hour_at_half_power_is_0_4_kwh(fake_storage: Any) -> None:
     tracker = energy.SwegonCasaEnergyTracker(hass, "r5", 800)
     now = time.time()
     for index in range(121):
-        tracker.process_reading({"38": 50}, now=now + 30 * index)
+        tracker.process_reading({"reheater_output": 50}, now=now + 30 * index)
     assert tracker.total_kwh == pytest.approx(0.4)
     assert tracker.last_30_days_kwh(now=now + 3600) == pytest.approx(0.4)
     await tracker.async_save()
@@ -65,14 +67,14 @@ async def test_long_gaps_and_missing_samples_are_not_estimated(
     """Skip long outages and missing API ID 38."""
     tracker = energy.SwegonCasaEnergyTracker(FakeHass(), "r5", 800)
     now = time.time()
-    tracker.process_reading({"38": 50}, now=now)
-    tracker.process_reading({"38": 50}, now=now + 30)
+    tracker.process_reading({"reheater_output": 50}, now=now)
+    tracker.process_reading({"reheater_output": 50}, now=now + 30)
     expected = 0.4 * 30 / 3600
-    tracker.process_reading({"38": 50}, now=now + 330)
+    tracker.process_reading({"reheater_output": 50}, now=now + 330)
     tracker.process_reading({}, now=now + 360)
-    tracker.process_reading({"38": 50}, now=now + 390)
+    tracker.process_reading({"reheater_output": 50}, now=now + 390)
     assert tracker.total_kwh == pytest.approx(expected)
-    tracker.process_reading({"38": 50}, now=now + 420)
+    tracker.process_reading({"reheater_output": 50}, now=now + 420)
     assert tracker.total_kwh == pytest.approx(expected * 2)
     await tracker.async_save()
 
@@ -104,8 +106,8 @@ async def test_persistence_reset_and_per_unit_isolation(fake_storage: Any) -> No
     r2 = energy.SwegonCasaEnergyTracker(hass, "r2", 400)
     now = time.time()
     for tracker in (r5, r2):
-        tracker.process_reading({"38": 100}, now=now)
-        tracker.process_reading({"38": 100}, now=now + 30)
+        tracker.process_reading({"reheater_output": 100}, now=now)
+        tracker.process_reading({"reheater_output": 100}, now=now + 30)
         await tracker.async_save()
 
     reloaded = energy.SwegonCasaEnergyTracker(hass, "r5", 800)
@@ -128,7 +130,7 @@ async def test_no_wattage_no_energy(fake_storage: Any) -> None:
     """Without rated heater power, no energy is invented."""
     tracker = energy.SwegonCasaEnergyTracker(FakeHass(), "unknown", 0)
     now = time.time()
-    tracker.process_reading({"38": 100}, now=now)
-    tracker.process_reading({"38": 100}, now=now + 30)
+    tracker.process_reading({"reheater_output": 100}, now=now)
+    tracker.process_reading({"reheater_output": 100}, now=now + 30)
     assert tracker.total_kwh == 0
     await tracker.async_save()

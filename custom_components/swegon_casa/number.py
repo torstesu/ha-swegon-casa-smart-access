@@ -1,76 +1,88 @@
-"""Number platform for Swegon Casa."""
+"""Writable settings for Swegon CASA."""
 
-from typing import Any
+from __future__ import annotations
 
-from homeassistant.components.number import NumberEntity, NumberMode
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import UnitOfTemperature
-from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.components.number import (
+    NumberDeviceClass,
+    NumberEntity,
+    NumberEntityDescription,
+    NumberMode,
+)
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .client import SwegonCasaClient
-from .const import DOMAIN, data_updated_event
-from .lib import SwegonObjectId
+from .coordinator import SwegonCasaCoordinator, SwegonConfigEntry
+from .entity import SwegonEntity
+from .objects import BY_KEY, FAN_GROUPS, fan_speed_limits
+
+
+def _fan(key: str) -> NumberEntityDescription:
+    return NumberEntityDescription(
+        key=key,
+        native_unit_of_measurement=PERCENTAGE,
+        native_step=1,
+        mode=NumberMode.BOX,
+        entity_category=EntityCategory.CONFIG,
+    )
+
+
+NUMBERS: tuple[NumberEntityDescription, ...] = (
+    NumberEntityDescription(
+        key="setpoint",
+        device_class=NumberDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        native_min_value=BY_KEY["setpoint"].minimum,
+        native_max_value=BY_KEY["setpoint"].maximum,
+        native_step=1,
+        mode=NumberMode.BOX,
+    ),
+    *(_fan(key) for group in FAN_GROUPS for key in group),
+)
+
+# Unique id used by version 1.x for the setpoint.
+LEGACY = {"setpoint": "supply_temperature_setpoint"}
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    entry: SwegonConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up Swegon Casa number platform."""
-    data = hass.data[DOMAIN][entry.entry_id]
-    client: SwegonCasaClient = data["client"]
+    """Add number entities."""
+    coordinator = entry.runtime_data.coordinator
+    async_add_entities(
+        SwegonNumber(coordinator, description)
+        for description in NUMBERS
+        if coordinator.has(description.key)
+    )
 
-    entity = SwegonCasaSupplyTemperatureSetpoint(hass, client, entry.entry_id)
-    async_add_entities([entity])
 
-
-class SwegonCasaSupplyTemperatureSetpoint(NumberEntity):
-    """Swegon Casa supply temperature setpoint number."""
-
-    _attr_has_entity_name = True
-    _attr_mode = NumberMode.BOX
-    _attr_native_min_value = 15.0
-    _attr_native_max_value = 30.0
-    _attr_native_step = 0.5
-    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+class SwegonNumber(SwegonEntity, NumberEntity):
+    """A setting that is written to the unit and read back."""
 
     def __init__(
-        self,
-        hass: HomeAssistant,
-        client: SwegonCasaClient,
-        entry_id: str,
+        self, coordinator: SwegonCasaCoordinator, description: NumberEntityDescription
     ) -> None:
-        """Initialize the number entity."""
-        self.hass = hass
-        self.client = client
-        self.entry_id = entry_id
-        self._attr_name = "Supply Temperature Setpoint"
-        self._attr_unique_id = f"{DOMAIN}_{entry_id}_supply_temperature_setpoint"
-        self._attr_native_value = 20.0
+        super().__init__(coordinator, description.key, LEGACY.get(description.key))
+        self.entity_description = description
+        self._is_fan = any(description.key in group for group in FAN_GROUPS)
 
-    async def async_added_to_hass(self) -> None:
-        """When entity is added to hass."""
-        self.async_on_remove(
-            self.hass.bus.async_listen(
-                data_updated_event(self.entry_id),
-                self._handle_data_update,
-            )
-        )
+    @property
+    def native_value(self) -> float | None:
+        return self.value
 
-    @callback
-    def _handle_data_update(self, event: Any) -> None:
-        """Handle data update event."""
-        data = event.data.get("data", {})
-        setpoint_temp = data.get(str(SwegonObjectId.SETPOINT_SUPPLY_TEMPERATURE))
+    @property
+    def native_min_value(self) -> float:
+        if self._is_fan:
+            return fan_speed_limits(self.key, self.coordinator.data or {})[0]
+        return self.entity_description.native_min_value
 
-        if setpoint_temp is not None:
-            self._attr_native_value = float(setpoint_temp)
-            self.async_write_ha_state()
+    @property
+    def native_max_value(self) -> float:
+        if self._is_fan:
+            return fan_speed_limits(self.key, self.coordinator.data or {})[1]
+        return self.entity_description.native_max_value
 
     async def async_set_native_value(self, value: float) -> None:
-        """Set the temperature setpoint."""
-        await self.client.set_value(
-            str(SwegonObjectId.SETPOINT_SUPPLY_TEMPERATURE), int(value)
-        )
+        await self.coordinator.async_write(self.key, value)

@@ -109,4 +109,4 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-addopts = "--cov=custom_components.swegon_casa --cov-report=term-missing"
+addopts = ""
