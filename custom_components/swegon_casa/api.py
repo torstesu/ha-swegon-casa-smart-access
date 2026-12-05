@@ -56,7 +56,9 @@ async def async_fetch_fingerprint(host: str, port: int = 443) -> str:
     against a CA. Instead the fingerprint is recorded once (trust on first
     use) and every later connection must present the same certificate.
     """
-    context = ssl.create_default_context()
+    # A bare context: create_default_context() loads the CA store, which is
+    # blocking I/O in the event loop and not needed for a pinned certificate.
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     context.check_hostname = False
     context.verify_mode = ssl.CERT_NONE
     try:
@@ -107,6 +109,25 @@ class SwegonCasaApi:
     async def _post(
         self, path: str, body: str, headers: dict[str, str] | None = None
     ) -> tuple[int, Any]:
+        # The module closes idle connections without notice, so a pooled
+        # keep-alive connection is often dead. Ask for a fresh connection per
+        # request and retry when the server drops it anyway.
+        request_headers = {"Connection": "close", **(headers or {})}
+        for attempt in range(1, 4):
+            try:
+                return await self._post_once(path, body, request_headers)
+            except aiohttp.ServerDisconnectedError as err:
+                if attempt == 3:
+                    raise CannotConnect(
+                        f"Request to {path} failed: the module closed the connection"
+                    ) from err
+                _LOGGER.debug("Server disconnected on %s (attempt %d)", path, attempt)
+                await asyncio.sleep(0.5 * attempt)
+        raise CannotConnect(f"Request to {path} failed")
+
+    async def _post_once(
+        self, path: str, body: str, headers: dict[str, str]
+    ) -> tuple[int, Any]:
         try:
             async with self._session.post(
                 f"{self._base}{path}",
@@ -128,6 +149,8 @@ class SwegonCasaApi:
             raise CertificateMismatch(
                 "The module's TLS certificate has changed since it was trusted"
             ) from err
+        except aiohttp.ServerDisconnectedError:
+            raise
         except (TimeoutError, aiohttp.ClientError) as err:
             raise CannotConnect(f"Request to {path} failed: {err!r}") from err
 

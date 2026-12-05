@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+* Request a fresh connection per call and retry when the module drops it
+  (the module closes idle keep-alive connections).
+* Do not load the CA store in the event loop when pinning the certificate.
+
 ## 2.0.0
 
 * Objects are found by name at start-up instead of fixed numbers.
