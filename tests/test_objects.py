@@ -136,6 +136,8 @@ def test_write_errors():
     bad = {"result": {"objects": [{"id": "163", "properties": {"85": {"error": 9}}}]}}
     assert "property error" in objects.write_errors(bad, "163")
     assert objects.write_errors({"error": "denied"}, "163")
+    # Seen on a real unit: a successful write answered without a result.
+    assert objects.write_errors({"jsonrpc": "2.0", "id": 0}, "163") is None
 
 
 def test_write_validation():

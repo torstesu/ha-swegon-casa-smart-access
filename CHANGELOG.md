@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.3
+
+* A write answered without a result is no longer reported as rejected; the
+  read-back check decides (the setpoint change was applied, but HA showed an
+  error).
+
 ## 2.0.2
 
 * Use UnitOfRatio.PARTS_PER_MILLION (the old constant is removed in HA 2027.8).

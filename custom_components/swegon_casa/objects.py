@@ -300,9 +300,12 @@ def write_errors(response: Any, object_id: str) -> str | None:
         return "response is not a JSON object"
     if response.get("error"):
         return f"JSON-RPC error: {response['error']}"
+    # The module does not always echo the written objects back (a real change
+    # has been seen answered without a result). Only an explicit error counts
+    # as a rejection; the caller reads the value back to confirm the write.
     result = response.get("result")
     if not isinstance(result, dict):
-        return "response has no result"
+        return None
     for item in result.get("objects") or []:
         if not isinstance(item, dict) or str(item.get("id")) != str(object_id):
             continue
