@@ -116,12 +116,14 @@ class SwegonCasaApi:
         for attempt in range(1, 4):
             try:
                 return await self._post_once(path, body, request_headers)
-            except aiohttp.ServerDisconnectedError as err:
+            except aiohttp.ClientConnectionError as err:
+                # Covers a dropped connection and "broken pipe". Writes set an
+                # absolute value, so sending one again is safe.
                 if attempt == 3:
                     raise CannotConnect(
                         f"Request to {path} failed: the module closed the connection"
                     ) from err
-                _LOGGER.debug("Server disconnected on %s (attempt %d)", path, attempt)
+                _LOGGER.debug("Connection lost on %s (attempt %d): %r", path, attempt, err)
                 await asyncio.sleep(0.5 * attempt)
         raise CannotConnect(f"Request to {path} failed")
 
@@ -149,7 +151,7 @@ class SwegonCasaApi:
             raise CertificateMismatch(
                 "The module's TLS certificate has changed since it was trusted"
             ) from err
-        except aiohttp.ServerDisconnectedError:
+        except aiohttp.ClientConnectionError:
             raise
         except (TimeoutError, aiohttp.ClientError) as err:
             raise CannotConnect(f"Request to {path} failed: {err!r}") from err

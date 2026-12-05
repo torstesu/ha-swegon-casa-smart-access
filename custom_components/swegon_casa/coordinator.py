@@ -75,6 +75,9 @@ class SwegonCasaCoordinator(DataUpdateCoordinator[dict[str, float]]):
             key: oid for key, oid in object_map.items() if BY_KEY[key].poll
         }
         self._id_to_key = {oid: key for key, oid in self._poll_ids.items()}
+        # Rapid presses (e.g. + + +) send several writes to one setting; only
+        # the newest is checked against the value read back.
+        self._write_seq: dict[str, int] = {}
 
     def has(self, key: str) -> bool:
         """Return True if the unit exposes this object."""
@@ -109,6 +112,8 @@ class SwegonCasaCoordinator(DataUpdateCoordinator[dict[str, float]]):
             to_send = validate_write(key, value, self.data or {})
         except ValueError as err:
             raise HomeAssistantError(str(err)) from err
+        seq = self._write_seq.get(key, 0) + 1
+        self._write_seq[key] = seq
 
         try:
             if key == MODE_KEY and to_send == MODE_BOOST and self.has(BOOST_TIME_KEY):
@@ -132,7 +137,11 @@ class SwegonCasaCoordinator(DataUpdateCoordinator[dict[str, float]]):
             return
 
         await asyncio.sleep(WRITE_SETTLE_SECONDS)
+        if self._write_seq.get(key) != seq:
+            return  # A newer write to the same setting will be verified instead.
         await self.async_refresh()
+        if self._write_seq.get(key) != seq:
+            return
         current = (self.data or {}).get(key)
         if current is None or abs(float(current) - float(to_send)) > 0.05:
             _LOGGER.warning(

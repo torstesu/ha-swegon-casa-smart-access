@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.4
+
+* Retry on any dropped connection, including "broken pipe".
+* Several quick changes to one setting are verified against the newest only,
+  so pressing + three times no longer reports the first two as failed.
+
 ## 2.0.3
 
 * A write answered without a result is no longer reported as rejected; the
