@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+
+* Use UnitOfRatio.PARTS_PER_MILLION (the old constant is removed in HA 2027.8).
+
 ## 2.0.1
 
 * Request a fresh connection per call and retry when the module drops it
